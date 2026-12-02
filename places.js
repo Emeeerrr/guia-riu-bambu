@@ -9,6 +9,8 @@ window.CATEGORIES = [
   { id: 'comer',   emoji: '🍽️', name: 'Comer',          color: '#c2410c' },
   { id: 'bares',   emoji: '🍹', name: 'Bares y café',   color: '#be185d' },
   { id: 'noche',   emoji: '🎶', name: 'Noche y shows',  color: '#7c3aed' },
+  { id: 'agua',    emoji: '🛝', name: 'Parque acuático', color: '#2563eb' },
+  { id: 'spa',     emoji: '💆', name: 'Spa',            color: '#9333ea' },
   { id: 'hotel',   emoji: '🏨', name: 'Recepciones',    color: '#15803d' },
   { id: 'salud',   emoji: '⚕️', name: 'Médico y tienda', color: '#dc2626' },
   { id: 'mios',    emoji: '⭐', name: 'Mis lugares',     color: '#ca8a04' },
@@ -27,6 +29,13 @@ window.PLACES = [
   { id: 'pool-norte',      cat: 'piscina', name: 'Piscina zona norte', note: 'Hacia el Riu Palace Punta Cana', lat: 18.72395, lon: -68.45753 },
   { id: 'pool-macao',      cat: 'piscina', name: 'Piscina Riu Palace Macao', note: 'Pregunta si tu plan la incluye', lat: 18.72070, lon: -68.45495 },
   { id: 'pool-naiboa',     cat: 'piscina', name: 'Piscina Riu Naiboa', note: 'Hotel vecino', lat: 18.71805, lon: -68.45523 },
+
+  // Parque acuático (Splash Water World, junto al Riu Naiboa)
+  { id: 'splash', cat: 'agua', name: 'Splash Water World', note: 'Parque acuático RIU · toboganes y piscinas · solo huéspedes RIU', lat: 18.71767, lon: -68.45690 },
+
+  // Spa (RIU indica que los huéspedes del Riu Bambu usan el Renova Spa del Riu Palace Bávaro)
+  { id: 'renova-spa', cat: 'spa', name: 'Renova Spa (Riu Palace Bávaro)', note: 'Masajes, belleza y baño de vapor. Al llegar, pregunte en recepción por la entrada', lat: 18.71816, lon: -68.45404 },
+  { id: 'spa-bambu',  cat: 'spa', name: 'Spa del Riu Bambu (preguntar en recepción)', note: 'Algunas guías mencionan cabinas de masaje en el hotel. Lo lleva a la recepción', lat: 18.72268, lon: -68.45727 },
 
   // Comer (zona Riu Palace Bávaro, según OpenStreetMap)
   { id: 'krystal',    cat: 'comer', name: 'Restaurante Krystal', note: 'Zona Riu Palace Bávaro', lat: 18.71787, lon: -68.45347 },
@@ -66,9 +75,9 @@ window.PLACES = [
 // Recomendaciones según la hora del día (ids de lugares)
 window.SUGGESTIONS = [
   { from: 5,  to: 10, title: 'Buenos días ☀️', text: 'Una caminata por la playa con el fresco de la mañana', ids: ['playa-bambu', 'playa-macao', 'capuchino'] },
-  { from: 10, to: 13, title: 'Media mañana 🌴', text: 'Hora de piscina (¡no olviden el bloqueador!)', ids: ['pool-bambu', 'pool-bambu-mar', 'playa-bambu'] },
+  { from: 10, to: 13, title: 'Media mañana 🌴', text: 'Hora de piscina (¡no olviden el bloqueador!)', ids: ['pool-bambu', 'splash', 'playa-bambu'] },
   { from: 13, to: 16, title: 'Mediodía 🍹', text: 'Algo fresco a la sombra', ids: ['poolbar-macao', 'foodcourt', 'pool-bambu'] },
-  { from: 16, to: 19, title: 'Atardecer 🌅', text: 'Un paseo por la orilla y un café', ids: ['playa-naiboa', 'capuchino', 'mulato'] },
+  { from: 16, to: 19, title: 'Atardecer 🌅', text: 'Un paseo por la orilla y un café', ids: ['renova-spa', 'playa-naiboa', 'capuchino'] },
   { from: 19, to: 23, title: 'Buenas noches 🌙', text: 'Cena y espectáculo', ids: ['krystal', 'riu-party', 'lobby-daiquiri'] },
   { from: 23, to: 29, title: 'Ya es tarde 😴', text: 'De vuelta a descansar', ids: ['mi-habitacion', 'lobby-bambu'] },
 ];

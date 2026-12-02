@@ -1,5 +1,5 @@
 // Funciona sin internet: guarda la app y los pedazos de mapa ya vistos.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const APP = `app-${VERSION}`, TILES = 'tiles-v1';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'places.js', 'graph.json', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
