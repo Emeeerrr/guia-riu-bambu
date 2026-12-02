@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Guía Riu Bambu</title>
+  <meta name="theme-color" content="#0e7490">
+  <meta name="description" content="Guía a pie para el complejo RIU en Punta Cana">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- 1. Bienvenida y permiso de ubicación -->
+<section id="screen-welcome" class="screen" hidden>
+  <div class="welcome">
+    <div class="welcome-emoji" aria-hidden="true">🌴</div>
+    <h1>¡Hola! Bienvenidos a su guía del Riu Bambu</h1>
+    <p class="lead">Esta app les dice <strong>a dónde ir</strong> y los <strong>lleva caminando</strong>, como un GPS.</p>
+    <ol class="steps">
+      <li><span class="num">1</span><span>Toquen el botón verde de abajo.</span></li>
+      <li><span class="num">2</span><span>Cuando el celular pregunte, toquen <strong>«Mientras se usa la app»</strong>.</span></li>
+      <li><span class="num">3</span><span>Dejen activada la <strong>ubicación precisa</strong>.</span></li>
+    </ol>
+    <button id="btn-allow" class="btn btn-go btn-xl">📍 Activar mi ubicación</button>
+    <div id="denied-help" class="help-box" hidden>
+      <h2>La ubicación está bloqueada 🔒</h2>
+      <p>Para arreglarlo:</p>
+      <ol>
+        <li>Toquen el <strong>candado</strong> o los <strong>tres puntos</strong> arriba, junto a la dirección.</li>
+        <li>Toquen <strong>Permisos</strong> → <strong>Ubicación</strong>.</li>
+        <li>Elijan <strong>Permitir</strong>.</li>
+        <li>Vuelvan aquí y toquen el botón verde otra vez.</li>
+      </ol>
+      <p>Revisen también que la <strong>Ubicación</strong> del celular esté encendida: deslicen el dedo desde arriba de la pantalla y toquen el ícono 📍.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Inicio -->
+<section id="screen-home" class="screen" hidden>
+  <header class="topbar">
+    <div class="brand">🌴 Guía Riu Bambu</div>
+    <div id="gps-chip" class="chip chip-wait">Buscando señal…</div>
+  </header>
+  <div class="map-wrap">
+    <div id="map-home" class="map"></div>
+    <button class="map-btn" data-center="home" aria-label="Centrar el mapa en mí">◎</button>
+    <button class="map-btn map-btn-2" data-layer aria-label="Cambiar entre mapa y satélite">🛰️</button>
+  </div>
+  <main class="content">
+    <button id="btn-install" class="btn btn-install" hidden>📲 Poner esta app en mi pantalla de inicio</button>
+
+    <div id="room-box"></div>
+
+    <div id="suggest-box" class="suggest"></div>
+
+    <h2 class="section-title">¿A dónde quieren ir?</h2>
+    <div id="cat-grid" class="cat-grid"></div>
+
+    <button id="btn-save-here" class="btn btn-soft btn-lg">⭐ Guardar este lugar donde estoy</button>
+    <button id="btn-help" class="btn btn-soft btn-lg">❓ ¿Cómo se usa?</button>
+    <p class="credits">Mapa © colaboradores de OpenStreetMap. Las ubicaciones pueden variar unos metros.</p>
+  </main>
+</section>
+
+<!-- 3. Lista de lugares -->
+<section id="screen-list" class="screen" hidden>
+  <header class="topbar">
+    <button class="btn-back" data-back>⬅ Volver</button>
+    <div id="list-title" class="brand"></div>
+  </header>
+  <main class="content">
+    <p id="list-hint" class="hint"></p>
+    <div id="place-list" class="place-list"></div>
+  </main>
+</section>
+
+<!-- 4. Navegación -->
+<section id="screen-nav" class="screen" hidden>
+  <div class="map-wrap map-nav">
+    <div id="map-nav" class="map"></div>
+    <button class="map-btn" data-center="nav" aria-label="Centrar el mapa en mí">◎</button>
+    <button class="map-btn map-btn-2" data-layer aria-label="Cambiar entre mapa y satélite">🛰️</button>
+  </div>
+  <div class="nav-panel">
+    <div class="nav-dest">Hacia: <strong id="nav-dest-name"></strong></div>
+    <div class="nav-main">
+      <div id="nav-arrow" class="nav-arrow" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M50 6 L86 56 L62 56 L62 94 L38 94 L38 56 L14 56 Z"/></svg>
+      </div>
+      <div class="nav-text">
+        <div id="nav-instr" class="nav-instr">Preparando…</div>
+        <div id="nav-sub" class="nav-sub"></div>
+      </div>
+    </div>
+    <div id="nav-progress" class="nav-progress"></div>
+    <div class="nav-buttons">
+      <button id="btn-voice" class="btn btn-soft">🔊 Voz: Sí</button>
+      <button id="btn-repeat" class="btn btn-soft">🔁 Repetir</button>
+      <button id="btn-stop" class="btn btn-stop">✖ Terminar</button>
+    </div>
+  </div>
+</section>
+
+<!-- Ventanas -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 id="modal-title"></h2>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="places.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
